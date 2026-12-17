@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#173a34" />
+    <title>O Sino da Vila</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Uma aventura natalina</p>
+          <h1>O Sino da Vila</h1>
+        </div>
+        <button id="reset-button" class="text-button" type="button">Recomeçar</button>
+      </header>
+
+      <section id="start-screen" class="panel start-screen">
+        <div class="start-art" aria-hidden="true">
+          <span class="moon"></span>
+          <span class="pine pine-one"></span>
+          <span class="pine pine-two"></span>
+          <span class="bell">🔔</span>
+        </div>
+        <div class="start-copy">
+          <p class="eyebrow">Noite de 24 de dezembro</p>
+          <h2>O sino de Noelândia sumiu</h2>
+          <p>
+            Sem o sino, a vila não poderá anunciar a chegada do Natal. Examine os
+            lugares, reúna pistas e descubra o culpado antes da meia-noite.
+          </p>
+          <button id="start-button" class="primary-button" type="button">Começar investigação</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="game-layout" hidden>
+        <aside class="sidebar">
+          <div class="status-card">
+            <p class="eyebrow">Tempo restante</p>
+            <strong id="clock">23:00</strong>
+          </div>
+          <nav aria-label="Locais da vila">
+            <p class="nav-label">Locais</p>
+            <button class="location-button active" type="button" data-location="praça">
+              <span>01</span> Praça
+            </button>
+            <button class="location-button" type="button" data-location="oficina">
+              <span>02</span> Oficina
+            </button>
+            <button class="location-button" type="button" data-location="padaria">
+              <span>03</span> Padaria
+            </button>
+            <button class="location-button" type="button" data-location="biblioteca">
+              <span>04</span> Biblioteca
+            </button>
+          </nav>
+          <div class="suspect-shortcuts">
+            <p class="nav-label">Suspeitos</p>
+            <div id="suspect-status"></div>
+          </div>
+        </aside>
+
+        <section class="story-column">
+          <div class="location-heading">
+            <p id="location-kicker" class="eyebrow">Praça Central</p>
+            <h2 id="location-title">O pedestal vazio</h2>
+          </div>
+          <div id="story-text" class="story-text"></div>
+          <div id="choices" class="choices"></div>
+        </section>
+
+        <aside class="evidence-panel">
+          <h2>Pistas encontradas</h2>
+          <div id="evidence-list" class="evidence-list">
+            <p class="empty-state">Nenhuma pista ainda.</p>
+          </div>
+          <button id="accuse-button" class="accuse-button" type="button" disabled>
+            Fazer acusação
+          </button>
+        </aside>
+      </section>
+
+      <section id="ending-screen" class="panel ending-screen" hidden>
+        <p class="eyebrow">Fim da investigação</p>
+        <h2 id="ending-title"></h2>
+        <p id="ending-text"></p>
+        <button id="play-again-button" class="primary-button" type="button">Jogar novamente</button>
+      </section>
+    </main>
+
+    <div id="accusation-modal" class="modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <h2 id="modal-title">Quem levou o sino?</h2>
+        <p>Escolha com cuidado. Você só terá uma chance.</p>
+        <div id="accusation-options" class="accusation-options"></div>
+        <button id="close-modal" class="text-button" type="button">Voltar à investigação</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
